@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MarketStock</title>
+    <style>
+      body {
+        max-width: 58rem;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+        color: #1f2937;
+        font:
+          1rem/1.6 system-ui,
+          sans-serif;
+      }
+
+      header,
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      button {
+        padding: 0.55rem 0.85rem;
+        border: 0;
+        border-radius: 0.35rem;
+        background: #176b45;
+        color: white;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+
+      th,
+      td {
+        padding: 0.65rem;
+        border-bottom: 1px solid #d1d5db;
+        text-align: left;
+      }
+
+      .status {
+        min-height: 1.5rem;
+      }
+    </style>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>MarketStock</h1>
+          <p>Inventory overview</p>
+        </div>
+        <button id="refresh" type="button">Refresh</button>
+      </header>
+      <section aria-labelledby="products-heading">
+        <div class="toolbar">
+          <h2 id="products-heading">Products</h2>
+          <label>
+            <input id="low-only" type="checkbox" />
+            Low stock only
+          </label>
+        </div>
+        <p id="status" class="status" role="status">Loading products…</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Unit</th>
+              <th>Buy price</th>
+              <th>Sell price</th>
+              <th>Quantity</th>
+              <th>Minimum</th>
+            </tr>
+          </thead>
+          <tbody id="product-rows"></tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
